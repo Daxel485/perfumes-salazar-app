@@ -1292,9 +1292,16 @@ class _GaleriaPerfumeState extends State<GaleriaPerfume> {
   }
 }
 
-class Promociones extends StatelessWidget {
+class Promociones extends StatefulWidget {
   const Promociones({super.key, required this.onSeleccionar});
   final ValueChanged<Ficha> onSeleccionar;
+  @override
+  State<Promociones> createState() => _PromocionesState();
+}
+
+class _PromocionesState extends State<Promociones> {
+  String? seleccionId;
+
   @override
   Widget build(BuildContext context) =>
       Resultados(db.collection('promociones').where('activa', isEqualTo: true),
@@ -1339,17 +1346,41 @@ class Promociones extends StatelessWidget {
                             minimumSize: const Size(80, 42)),
                         onPressed: () => p == null
                             ? context.push('/catLogo')
-                            : onSeleccionar(p),
+                            : widget.onSeleccionar(p),
                         child: Etiqueta(
                             p == null ? 'Explorar catálogo' : 'Ver promoción'))
                   ])),
               const SizedBox(width: 12),
               const SizedBox(width: 54, height: 92, child: Frasco(oro))
             ]));
-        return Column(
-            children: promos.isEmpty
-                ? [banner(null)]
-                : [for (final p in promos) banner(p)]);
+        if (promos.isEmpty) return banner(null);
+      if (promos.length == 1) return banner(promos.first);
+      final buscada = promos.indexWhere((p) => p.id == seleccionId);
+      final indice = buscada < 0 ? 0 : buscada;
+      void mover(int paso) {
+        setState(() => seleccionId = promos[(indice + paso) % promos.length].id);
+      }
+      return Column(
+        children: [
+          banner(promos[indice]),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                tooltip: traducir(context, 'Anterior'),
+                icon: const Icon(Icons.chevron_left),
+                onPressed: () => mover(-1),
+              ),
+              Semantics(liveRegion: true, child: Text('${indice + 1} / ${promos.length}')),
+              IconButton(
+                tooltip: traducir(context, 'Siguiente'),
+                icon: const Icon(Icons.chevron_right),
+                onPressed: () => mover(1),
+              ),
+            ],
+          ),
+        ],
+      );
       });
 }
 
