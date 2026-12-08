@@ -1,3 +1,4 @@
+import '/tienda/idioma.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -66,14 +67,15 @@ class _ProductCardWidgetState extends State<ProductCardWidget> {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(0.0),
+      borderRadius: BorderRadius.circular(14.0),
       child: Container(
+        width: 154.0,
         decoration: BoxDecoration(
-          color: FlutterFlowTheme.of(context).secondaryBackground,
-          borderRadius: BorderRadius.circular(0.0),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14.0),
           shape: BoxShape.rectangle,
           border: Border.all(
-            color: FlutterFlowTheme.of(context).secondary30,
+            color: Color(0xFFE6DDD3),
             width: 1.0,
           ),
         ),
@@ -85,9 +87,9 @@ class _ProductCardWidgetState extends State<ProductCardWidget> {
             children: [
               ClipRRect(
                 child: Container(
-                  height: 160.0,
+                  height: 143.0,
                   decoration: BoxDecoration(
-                    color: FlutterFlowTheme.of(context).primary,
+                    color: Color(0xFFF0EAE3),
                     shape: BoxShape.rectangle,
                   ),
                   child: Stack(
@@ -100,12 +102,12 @@ class _ProductCardWidgetState extends State<ProductCardWidget> {
                           widget!.imageDesc,
                           'https://dimg.dreamflow.cloud/v1/image/luxury%20blue%20perfume%20bottle%20on%20dark%20background',
                         ),
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                         alignment: Alignment(0.0, 0.0),
                       ),
                       if (valueOrDefault<bool>(
                         widget!.outOfStockPresent,
-                        true,
+                        false,
                       ))
                         Container(
                           decoration: BoxDecoration(
@@ -114,7 +116,7 @@ class _ProductCardWidgetState extends State<ProductCardWidget> {
                           ),
                           alignment: AlignmentDirectional(0.0, 0.0),
                           child: Text(
-                            'AGOTADO',
+                            traducir(context, 'AGOTADO'),
                             style: FlutterFlowTheme.of(context)
                                 .labelSmall
                                 .override(
