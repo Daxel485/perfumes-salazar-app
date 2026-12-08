@@ -86,9 +86,9 @@ class _InicioWidgetState extends State<InicioWidget> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      traducir(context, 'Hola, María'),
+                                      traducir(context, 'Bienvenido'),
                                       textAlign: TextAlign.start,
-                                      style: TextStyle(
+                                      style: GoogleFonts.playfairDisplay(
                                         color: Color(0xFF201C19),
                                         fontWeight: FontWeight.bold,
                                         fontSize: 26.0,
@@ -173,9 +173,9 @@ class _InicioWidgetState extends State<InicioWidget> {
                                       ),
                                     ),
                                     Text(
-                                      traducir(context, '20 % de descuento en fragancias frescas'),
+                                      traducir(context, '15 % de descuento · DUO15'),
                                       textAlign: TextAlign.start,
-                                      style: TextStyle(
+                                      style: GoogleFonts.playfairDisplay(
                                         color: Colors.white,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 23.0,
@@ -218,7 +218,7 @@ class _InicioWidgetState extends State<InicioWidget> {
                             Text(
                               traducir(context, 'Categorías'),
                               textAlign: TextAlign.start,
-                              style: TextStyle(
+                              style: GoogleFonts.playfairDisplay(
                                 color: Color(0xFF201C19),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 20.0,
@@ -371,7 +371,7 @@ class _InicioWidgetState extends State<InicioWidget> {
                                 Text(
                                   traducir(context, 'Destacados'),
                                   textAlign: TextAlign.start,
-                                  style: TextStyle(
+                                  style: GoogleFonts.playfairDisplay(
                                     color: Color(0xFF201C19),
                                     fontWeight: FontWeight.bold,
                                     fontSize: 20.0,

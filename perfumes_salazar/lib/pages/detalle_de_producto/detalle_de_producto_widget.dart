@@ -1,7 +1,6 @@
+import '/tienda/idioma.dart';
 import '/backend/backend.dart';
 import '/components/button/button_widget.dart';
-import '/components/note_tag/note_tag_widget.dart';
-import '/components/size_chip/size_chip_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -91,7 +90,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(
-                    height: 420.0,
+                    height: 266.0,
                     child: Stack(
                       alignment: AlignmentDirectional(-1.0, -1.0),
                       children: [
@@ -99,7 +98,8 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                           fadeInDuration: Duration(milliseconds: 0),
                           fadeOutDuration: Duration(milliseconds: 0),
                           imageUrl: detalleDeProductoProductsRecord.imagen,
-                          fit: BoxFit.cover,
+                          height: 266.0,
+                          fit: BoxFit.contain,
                           alignment: Alignment(0.0, 0.0),
                         ),
                         Align(
@@ -220,8 +220,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                           .labelLarge
                                           .fontStyle,
                                     ),
-                                    color:
-                                        FlutterFlowTheme.of(context).secondary,
+                                    color: Color(0xFF211C19),
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w800,
                                     fontStyle: FlutterFlowTheme.of(context)
@@ -242,15 +241,14 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .headlineMedium
                                         .override(
-                                          font: GoogleFonts.poiretOne(
+                                          font: GoogleFonts.playfairDisplay(
                                             fontWeight: FontWeight.bold,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .headlineMedium
                                                     .fontStyle,
                                           ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
+                                          color: Color(0xFF211C19),
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.bold,
                                           fontStyle:
@@ -278,8 +276,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                                   .headlineSmall
                                                   .fontStyle,
                                         ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondary,
+                                        color: Color(0xFF211C19),
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
                                         fontStyle: FlutterFlowTheme.of(context)
@@ -296,35 +293,36 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Icon(
-                                  Icons.star_rounded,
+                                  Icons.category,
                                   color: FlutterFlowTheme.of(context).onSurface,
                                   size: 18.0,
                                 ),
                                 Text(
-                                  '4.9 (128 reseñas)',
+                                  detalleDeProductoProductsRecord.categoria,
                                   style: FlutterFlowTheme.of(context)
-                                      .labelSmall
+                                      .bodyMedium
                                       .override(
                                         font: GoogleFonts.josefinSans(
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
-                                                  .labelSmall
+                                                  .bodyMedium
                                                   .fontWeight,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
-                                                  .labelSmall
+                                                  .bodyMedium
                                                   .fontStyle,
                                         ),
                                         color: FlutterFlowTheme.of(context)
-                                            .primary60,
+                                            .primary80,
+                                        fontSize: 14.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
-                                            .labelSmall
+                                            .bodyMedium
                                             .fontWeight,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .labelSmall
+                                            .bodyMedium
                                             .fontStyle,
-                                        lineHeight: 1.2,
+                                        lineHeight: 1.5,
                                       ),
                                 ),
                               ].divide(SizedBox(width: 4.0)),
@@ -344,7 +342,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'NOTAS OLFATIVAS',
+                              traducir(context, 'NOTAS OLFATIVAS'),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -373,19 +371,33 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                               verticalDirection: VerticalDirection.down,
                               clipBehavior: Clip.none,
                               children: [
-                                wrapWithModel(
-                                  model: _model.noteTagModel,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: NoteTagWidget(
-                                    icon: Icon(
-                                      Icons.help,
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondary,
-                                      size: 16.0,
-                                    ),
-                                    label:
-                                        detalleDeProductoProductsRecord.notas,
-                                  ),
+                                Text(
+                                  detalleDeProductoProductsRecord.notas,
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.josefinSans(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        color: FlutterFlowTheme.of(context)
+                                            .primary80,
+                                        fontSize: 14.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                        lineHeight: 1.5,
+                                      ),
                                 ),
                               ],
                             ),
@@ -397,7 +409,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'DESCRIPCIÓN',
+                              traducir(context, 'DESCRIPCIÓN'),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -429,8 +441,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color:
-                                        FlutterFlowTheme.of(context).primary80,
+                                    color: Color(0xFF211C19),
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .bodyMedium
@@ -454,7 +465,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Text(
-                                  'PRESENTACIÓN',
+                                  traducir(context, 'Presentación · Unidades disponibles'),
                                   style: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -479,23 +490,29 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                   detalleDeProductoProductsRecord.stock
                                       .toString(),
                                   style: FlutterFlowTheme.of(context)
-                                      .labelSmall
+                                      .bodyMedium
                                       .override(
                                         font: GoogleFonts.josefinSans(
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
-                                                  .labelSmall
+                                                  .bodyMedium
                                                   .fontStyle,
                                         ),
                                         color: FlutterFlowTheme.of(context)
-                                            .success,
+                                            .primary80,
+                                        fontSize: 14.0,
                                         letterSpacing: 0.0,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .labelSmall
+                                            .bodyMedium
                                             .fontStyle,
-                                        lineHeight: 1.2,
+                                        lineHeight: 1.5,
                                       ),
                                 ),
                               ],
@@ -505,29 +522,61 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                wrapWithModel(
-                                  model: _model.sizeChipModel1,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: SizeChipWidget(
-                                    ml: '60 ml',
-                                    selected: false,
+                                FFButtonWidget(
+                                  onPressed: () {
+                                    print('Button pressed ...');
+                                  },
+                                  text: traducir(context, '50 ml'),
+                                  options: FFButtonOptions(
+                                    width: 72.0,
+                                    height: 34.0,
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    color: Color(0xFF201C19),
+                                    textStyle: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14.0,
+                                    ),
+                                    elevation: 0.0,
+                                    borderSide: BorderSide(
+                                      color: Color(0xFF201C19),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(18.0),
                                   ),
                                 ),
-                                wrapWithModel(
-                                  model: _model.sizeChipModel2,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: SizeChipWidget(
-                                    ml: '100 ml',
-                                    selected: true,
+                                FFButtonWidget(
+                                  onPressed: () {
+                                    print('Button pressed ...');
+                                  },
+                                  text: traducir(context, '100 ml'),
+                                  options: FFButtonOptions(
+                                    width: 72.0,
+                                    height: 34.0,
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    color: Colors.white,
+                                    textStyle: TextStyle(
+                                      color: Color(0xFF201C19),
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14.0,
+                                    ),
+                                    elevation: 0.0,
+                                    borderSide: BorderSide(
+                                      color: Color(0xFFE4DED7),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(18.0),
                                   ),
                                 ),
-                                wrapWithModel(
-                                  model: _model.sizeChipModel3,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: SizeChipWidget(
-                                    ml: '200 ml',
-                                    selected: false,
-                                  ),
+                                Container(
+                                  width: 0.0,
+                                  height: 0.0,
                                 ),
                               ].divide(SizedBox(width: 16.0)),
                             ),
@@ -539,7 +588,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'CANTIDAD',
+                              traducir(context, 'CANTIDAD'),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -590,7 +639,7 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                     },
                                   ),
                                   Text(
-                                    '1',
+                                    traducir(context, '1'),
                                     style: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .override(

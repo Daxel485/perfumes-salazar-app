@@ -2,6 +2,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +26,7 @@ class TextFieldWidget extends StatefulWidget {
     String? onSubmit,
     String? variant,
     bool? error,
+    this.alEscribir,
   })  : this.label = label ?? '',
         this.labelPresent = labelPresent ?? false,
         this.helper = helper ?? '',
@@ -52,6 +54,7 @@ class TextFieldWidget extends StatefulWidget {
   final String onSubmit;
   final String variant;
   final bool error;
+  final Future Function(String texto)? alEscribir;
 
   @override
   State<TextFieldWidget> createState() => _TextFieldWidgetState();
@@ -121,162 +124,14 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                   ),
             ),
           Container(
-            height: 40.0,
+            height: 46.0,
             decoration: BoxDecoration(
-              color: valueOrDefault<Color>(
-                () {
-                  if (valueOrDefault<String>(
-                        widget!.variant,
-                        'outlined',
-                      ) ==
-                      'filled') {
-                    return FlutterFlowTheme.of(context).secondaryBackground;
-                  } else if (valueOrDefault<String>(
-                        widget!.variant,
-                        'outlined',
-                      ) ==
-                      'ghost') {
-                    return Colors.transparent;
-                  } else {
-                    return Colors.transparent;
-                  }
-                }(),
-                Colors.transparent,
-              ),
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(valueOrDefault<double>(
-                  () {
-                    if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'filled') {
-                      return 2.0;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'ghost') {
-                      return 2.0;
-                    } else {
-                      return 2.0;
-                    }
-                  }(),
-                  2.0,
-                )),
-                topRight: Radius.circular(valueOrDefault<double>(
-                  () {
-                    if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'filled') {
-                      return 2.0;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'ghost') {
-                      return 2.0;
-                    } else {
-                      return 2.0;
-                    }
-                  }(),
-                  2.0,
-                )),
-                bottomLeft: Radius.circular(valueOrDefault<double>(
-                  () {
-                    if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'filled') {
-                      return 2.0;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'ghost') {
-                      return 2.0;
-                    } else {
-                      return 2.0;
-                    }
-                  }(),
-                  2.0,
-                )),
-                bottomRight: Radius.circular(valueOrDefault<double>(
-                  () {
-                    if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'filled') {
-                      return 2.0;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'ghost') {
-                      return 2.0;
-                    } else {
-                      return 2.0;
-                    }
-                  }(),
-                  2.0,
-                )),
-              ),
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12.0),
               shape: BoxShape.rectangle,
               border: Border.all(
-                color: valueOrDefault<Color>(
-                  () {
-                    if (valueOrDefault<bool>(
-                      widget!.error,
-                      false,
-                    )) {
-                      return FlutterFlowTheme.of(context).error;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'filled') {
-                      return Colors.transparent;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'ghost') {
-                      return Colors.transparent;
-                    } else {
-                      return FlutterFlowTheme.of(context).alternate;
-                    }
-                  }(),
-                  FlutterFlowTheme.of(context).alternate,
-                ),
-                width: valueOrDefault<double>(
-                  () {
-                    if (valueOrDefault<bool>(
-                      widget!.error,
-                      false,
-                    )) {
-                      return 1.0;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'filled') {
-                      return 1.0;
-                    } else if (valueOrDefault<String>(
-                          widget!.variant,
-                          'outlined',
-                        ) ==
-                        'ghost') {
-                      return 0.0;
-                    } else {
-                      return 1.0;
-                    }
-                  }(),
-                  1.0,
-                ),
+                color: Color(0xFFE6DDD3),
+                width: 1.0,
               ),
             ),
             child: Padding(
@@ -376,6 +231,15 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                     child: TextFormField(
                       controller: _model.inputTextController,
                       focusNode: _model.inputFocusNode,
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.inputTextController',
+                        Duration(milliseconds: 2000),
+                        () async {
+                          await widget.alEscribir?.call(
+                            _model.inputTextController.text,
+                          );
+                        },
+                      ),
                       obscureText: false,
                       decoration: InputDecoration(
                         isDense: true,

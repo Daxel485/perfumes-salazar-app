@@ -1,3 +1,4 @@
+import '/tienda/idioma.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -105,7 +106,7 @@ class _PerfumeCardWidgetState extends State<PerfumeCardWidget> {
                     ),
                     if (valueOrDefault<bool>(
                       widget!.soldOutPresent,
-                      true,
+                      false,
                     ))
                       Container(
                         decoration: BoxDecoration(
@@ -114,7 +115,7 @@ class _PerfumeCardWidgetState extends State<PerfumeCardWidget> {
                         ),
                         alignment: AlignmentDirectional(0.0, 0.0),
                         child: Text(
-                          'AGOTADO',
+                          traducir(context, 'AGOTADO'),
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
                               .override(
