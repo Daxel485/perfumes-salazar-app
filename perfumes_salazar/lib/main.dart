@@ -1,3 +1,5 @@
+import 'tienda/tienda.dart' show temaBoutique;
+import 'package:firebase_auth/firebase_auth.dart';
 import 'dart:async';
 import 'tienda/idioma.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -40,6 +42,9 @@ void main() async {
   usePathUrlStrategy();
 
   await initFirebase();
+  final sesion = await FirebaseAuth.instance.authStateChanges().first;
+  AppStateNotifier.instance
+      .update(PerfumesSalazarFirebaseUser.fromFirebaseUser(sesion));
 
   await FlutterFlowTheme.initialize();
   await cargarIdioma();
@@ -124,24 +129,7 @@ class _MyAppState extends State<MyApp> {
                 GlobalCupertinoLocalizations.delegate,
               ],
               supportedLocales: const [Locale('es', 'CR'), Locale('en')],
-              theme: ThemeData(
-                colorScheme:
-                    ColorScheme.fromSeed(seedColor: const Color(0xff926c32)),
-                scaffoldBackgroundColor: const Color(0xfff9f4e9),
-                inputDecorationTheme: const InputDecorationTheme(
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white),
-                appBarTheme: const AppBarTheme(
-                    backgroundColor: Color(0xff211b17),
-                    foregroundColor: Colors.white),
-                useMaterial3: true,
-              ),
-              darkTheme: ThemeData(
-                brightness: Brightness.dark,
-                useMaterial3: false,
-              ),
-              themeMode: _themeMode,
+              theme: temaBoutique(),
               routerConfig: _router,
             ));
   }

@@ -49,6 +49,25 @@ Future<Datos> llamar(String funcion, Datos datos) async {
   return Map<String, dynamic>.from(jsonDecode(respuesta.body)['result'] as Map);
 }
 
+Widget opcionPedido(
+        String texto, IconData icono, bool seleccionado, VoidCallback? tocar) =>
+    Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        decoration: BoxDecoration(
+            border: Border.all(color: seleccionado ? oro : linea),
+            borderRadius: BorderRadius.circular(15)),
+        child: ListTile(
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+            leading: Icon(
+                seleccionado
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
+                color: seleccionado ? oro : suave),
+            title: Etiqueta(texto),
+            trailing: Icon(icono, size: 19),
+            onTap: tocar));
+
 class Carrito extends StatefulWidget {
   const Carrito({required this.confirmar, super.key});
   final bool confirmar;
@@ -98,27 +117,48 @@ class _CarritoState extends State<Carrito> {
     final pedido = recibo;
     if (pedido != null)
       return ListView(
-        padding: const EdgeInsets.all(22),
-        children: [
-          const Icon(Icons.check_circle_outline, size: 56),
-          const Etiqueta('Pedido enviado'),
-          SelectableText('Número de pedido: ${pedido['pedidoId']}'),
-          for (final linea in pedido['resumen']) Text(linea),
-          Text('Entrega: ${pedido['entrega']} · Pago: ${pedido['pago']}'),
-          if (pedido['entrega'] == 'domicilio') Text(pedido['direccion']),
-          Text('Subtotal: ${formatoColones(pedido['subtotal'])}'),
-          Text('Descuento: ${formatoColones(pedido['descuento'])}'),
-          Text('Total: ${formatoColones(pedido['total'])}'),
-          FilledButton(
-            onPressed: () => context.go('/misPedidos'),
-            child: const Etiqueta('Ver mis pedidos'),
-          ),
-          TextButton(
-            onPressed: () => context.go('/catLogo'),
-            child: const Etiqueta('Seguir comprando'),
-          ),
-        ],
-      );
+          padding: const EdgeInsets.fromLTRB(22, 35, 22, 22),
+          children: [
+            const CircleAvatar(
+                radius: 34,
+                backgroundColor: Color(0xffe4f0e7),
+                child: Icon(Icons.check_rounded,
+                    size: 36, color: Color(0xff326b53))),
+            const SizedBox(height: 20),
+            Center(child: Etiqueta('Pedido enviado', style: editorial(30))),
+            const SizedBox(height: 8),
+            Center(
+                child: SelectableText('#${pedido['pedidoId']}',
+                    style: marcaTexto)),
+            const SizedBox(height: 22),
+            panel([
+              for (final linea in pedido['resumen'])
+                Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(linea)),
+              const Divider(),
+              Etiqueta(pedido['entrega'] == 'domicilio'
+                  ? 'Envío a domicilio'
+                  : 'Retiro en tienda'),
+              if (pedido['entrega'] == 'domicilio')
+                Text('${pedido['direccion']}'),
+              Etiqueta(pedido['pago'] == 'sinpe' ? 'SINPE Móvil' : 'Efectivo'),
+              const Divider(),
+              Etiqueta('Subtotal: ${formatoColones(pedido['subtotal'])}'),
+              Etiqueta('Descuento: ${formatoColones(pedido['descuento'])}'),
+              Text('Total: ${formatoColones(pedido['total'])}',
+                  style: const TextStyle(
+                      fontSize: 19, fontWeight: FontWeight.bold))
+            ]),
+            const SizedBox(height: 24),
+            FilledButton(
+                onPressed: () => context.go('/misPedidos'),
+                child: const Etiqueta('Ver mis pedidos')),
+            const SizedBox(height: 10),
+            OutlinedButton(
+                onPressed: () => context.go('/catLogo'),
+                child: const Etiqueta('Seguir comprando'))
+          ]);
     return Resultados(perfil.collection('carrito'), (lineas) {
       if (lineas.isEmpty)
         return Center(
@@ -177,9 +217,33 @@ class _CarritoState extends State<Carrito> {
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  if (widget.confirmar) ...[
+                    seccionTitulo('Datos de contacto'),
+                    const SizedBox(height: 10),
+                    StreamBuilder<DocumentSnapshot<Datos>>(
+                        stream: perfil.snapshots(),
+                        builder: (c, s) {
+                          final d = s.data?.data() ?? {};
+                          return panel([
+                            Text('${d['display_name'] ?? ''}',
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold)),
+                            Text([d['phone_number'], cliente?.email]
+                                .whereType<String>()
+                                .join(' · '))
+                          ]);
+                        }),
+                    const SizedBox(height: 18)
+                  ],
                   for (final l in lineas)
                     Card(
                       child: ListTile(
+                        contentPadding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                        leading: SizedBox(
+                            width: 50,
+                            height: 58,
+                            child:
+                                foto(ps[vs[l.id]?['producto_id']] ?? {}, 58)),
                         title: Etiqueta(
                           '${ps[vs[l.id]?['producto_id']]?['nombre'] ?? 'Producto no disponible'} · ${vs[l.id]?['ml'] ?? '—'} ml',
                         ),
@@ -274,62 +338,55 @@ class _CarritoState extends State<Carrito> {
                       },
                       child: const Etiqueta('Aplicar código'),
                     ),
-                    if (codigo.isNotEmpty) Text('Código aplicado: $codigo'),
-                    if (errorCupon.isNotEmpty) Text(errorCupon),
+                    if (codigo.isNotEmpty)
+                      Text("${traducir(context, 'Código aplicado')}: $codigo"),
+                    if (errorCupon.isNotEmpty) Etiqueta(errorCupon),
                     if (codigo.isNotEmpty && baseDescuento == 0)
-                      const Text('Revisa o quita el cupón aplicado.'),
+                      const Etiqueta('Revisa o quita el cupón aplicado.'),
                   ],
                   if (widget.confirmar) ...[
-                    DropdownButtonFormField<String>(
-                      decoration: const InputDecoration(labelText: 'Entrega'),
-                      value: entrega,
-                      items: const [
-                        DropdownMenuItem(
-                          value: 'domicilio',
-                          child: Text('Envío a domicilio'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'retiro',
-                          child: Text('Retiro en tienda'),
-                        ),
-                      ],
-                      onChanged:
-                          enviando ? null : (v) => setState(() => entrega = v),
-                    ),
+                    seccionTitulo('Entrega'),
+                    const SizedBox(height: 6),
+                    for (final v in ['domicilio', 'retiro'])
+                      opcionPedido(
+                          v == 'domicilio'
+                              ? 'Envío a domicilio'
+                              : 'Retiro en tienda',
+                          Icons.local_shipping_outlined,
+                          entrega == v,
+                          enviando ? null : () => setState(() => entrega = v)),
                     if (entrega == 'domicilio')
                       TextField(
                         controller: direccion,
                         maxLength: 500,
-                        decoration: const InputDecoration(
-                          labelText: 'Dirección de entrega',
-                        ),
+                        decoration: InputDecoration(
+                            labelText:
+                                traducir(context, 'Dirección de entrega')),
                         onChanged: (_) => direccionEditada = true,
                       ),
-                    DropdownButtonFormField<String>(
-                      decoration: const InputDecoration(
-                        labelText: 'Método de pago',
-                      ),
-                      value: pago,
-                      items: const [
-                        DropdownMenuItem(
-                          value: 'sinpe',
-                          child: Text('SINPE Móvil'),
-                        ),
-                        DropdownMenuItem(
-                          value: 'efectivo',
-                          child: Text('Efectivo'),
-                        ),
-                      ],
-                      onChanged:
-                          enviando ? null : (v) => setState(() => pago = v),
-                    ),
+                    const SizedBox(height: 16),
+                    seccionTitulo('Método de pago'),
+                    const SizedBox(height: 6),
+                    for (final v in ['sinpe', 'efectivo'])
+                      opcionPedido(
+                          v == 'sinpe' ? 'SINPE Móvil' : 'Efectivo',
+                          v == 'sinpe'
+                              ? Icons.smartphone
+                              : Icons.payments_outlined,
+                          pago == v,
+                          enviando ? null : () => setState(() => pago = v)),
                   ],
-                  Etiqueta('Subtotal: ${formatoColones(subtotal)}'),
-                  Etiqueta('Descuento: ${formatoColones(descuento)}'),
-                  Etiqueta(
-                    'Total: ${formatoColones(subtotal - descuento)}',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
+                  const SizedBox(height: 14),
+                  panel([
+                    Etiqueta('Subtotal: ${formatoColones(subtotal)}'),
+                    const SizedBox(height: 8),
+                    Etiqueta('Descuento: ${formatoColones(descuento)}'),
+                    Etiqueta(
+                      'Total: ${formatoColones(subtotal - descuento)}',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    )
+                  ]),
+                  const SizedBox(height: 14),
                   FilledButton(
                     onPressed: !disponibles ||
                             enviando ||
@@ -363,7 +420,6 @@ class _CarritoState extends State<Carrito> {
                                 for (final l in lineas)
                                   '${ps[vs[l.id]?['producto_id']]?['nombre']} · ${vs[l.id]?['ml']} ml × ${l.data()['cantidad']}',
                               ];
-
                               setState(() => enviando = true);
                               try {
                                 final firma = jsonEncode([
@@ -442,8 +498,168 @@ String fechaPedido(dynamic value) {
   return '${dos(fecha.day)}/${dos(fecha.month)}/${fecha.year} ${dos(fecha.hour)}:${dos(fecha.minute)}';
 }
 
+class PedidosCliente extends StatefulWidget {
+  const PedidosCliente({super.key});
+  @override
+  State<PedidosCliente> createState() => _PedidosClienteState();
+}
+
+class _PedidosClienteState extends State<PedidosCliente> {
+  String filtro = 'Todos';
+  @override
+  Widget build(BuildContext c) =>
+      Resultados(db.collection('pedidos').where('user_ref', isEqualTo: perfil),
+          (lista) {
+        final pedidos = [...lista]..sort((a, b) => entero(
+                (b.data()['created_time'] as Timestamp?)
+                    ?.millisecondsSinceEpoch)
+            .compareTo(entero((a.data()['created_time'] as Timestamp?)
+                ?.millisecondsSinceEpoch)));
+        final visibles = pedidos.where((p) =>
+            filtro == 'Todos' ||
+            (filtro == 'Entregados'
+                ? p.data()['estado'] == 'entregado'
+                : !['entregado', 'cancelado'].contains(p.data()['estado'])));
+        return ListView(padding: const EdgeInsets.all(16), children: [
+          Wrap(spacing: 8, runSpacing: 6, children: [
+            for (final f in ['Todos', 'En proceso', 'Entregados'])
+              pastilla(c, f, f == filtro, () => setState(() => filtro = f))
+          ]),
+          const SizedBox(height: 16),
+          if (visibles.isEmpty)
+            panel([const Etiqueta('Todavía no hay pedidos.')]),
+          for (final p in visibles)
+            Card(
+                child: ListTile(
+                    contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                    leading: const Icon(Icons.inventory_2_outlined, color: oro),
+                    title: Text('#${p.id}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: Text([
+                      fechaPedido(p.data()['created_time']),
+                      traducir(c,
+                          '${p.data()['estado'] ?? ''}'.replaceAll('_', ' ')),
+                      formatoColones(entero(p.data()['total']))
+                    ].join(' · ')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                        c,
+                        MaterialPageRoute(
+                            builder: (_) =>
+                                DetallePedidoCliente(p.reference)))))
+        ]);
+      });
+}
+
+class DetallePedidoCliente extends StatelessWidget {
+  const DetallePedidoCliente(this.ref, {super.key});
+  final DocumentReference<Datos> ref;
+  @override
+  Widget build(BuildContext c) => Scaffold(
+      appBar: AppBar(title: Etiqueta('Pedido', style: editorial(24))),
+      body: StreamBuilder<DocumentSnapshot<Datos>>(
+          stream: ref.snapshots(),
+          builder: (ctx, snap) {
+            if (snap.hasError)
+              return const Center(
+                  child: Etiqueta('No se pudo cargar el pedido.'));
+            if (!snap.hasData)
+              return const Center(child: CircularProgressIndicator());
+            final d = snap.data!.data();
+            if (d == null || d['user_ref'] != perfil)
+              return const Center(
+                  child: Etiqueta('No se pudo cargar el pedido.'));
+            final pasos = d['estado'] == 'cancelado'
+                ? ['pendiente', 'cancelado']
+                : ['pendiente', 'confirmado', 'en_preparacion', 'entregado'];
+            final fechas =
+                d['seguimiento'] is Map ? d['seguimiento'] as Map : {};
+            return ListView(padding: const EdgeInsets.all(18), children: [
+              SelectableText('#${ref.id}', style: marcaTexto),
+              const SizedBox(height: 14),
+              panel([
+                seccionTitulo('Estado del pedido'),
+                const SizedBox(height: 12),
+                for (final e in pasos)
+                  ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(
+                          fechas[e] != null || e == d['estado']
+                              ? Icons.check_circle
+                              : Icons.radio_button_unchecked,
+                          color: fechas[e] != null || e == d['estado']
+                              ? const Color(0xff397266)
+                              : linea),
+                      title: Etiqueta(e.replaceAll('_', ' ')),
+                      subtitle: fechas[e] != null
+                          ? Text(fechaPedido(fechas[e]))
+                          : null)
+              ]),
+              const SizedBox(height: 12),
+              panel([
+                seccionTitulo('Productos'),
+                const SizedBox(height: 10),
+                for (final item in d['items'] ?? [])
+                  ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text('${item['nombre']} · ${item['ml']} ml'),
+                      subtitle: Etiqueta('Cantidad: ${item['cantidad']}'),
+                      trailing: Text(formatoColones(
+                          entero(item['precio_unitario']) *
+                              entero(item['cantidad'])))),
+                if (d['entrega'] != null)
+                  Etiqueta(d['entrega'] == 'domicilio'
+                      ? 'Envío a domicilio'
+                      : 'Retiro en tienda'),
+                if (d['pago'] != null)
+                  Etiqueta(d['pago'] == 'sinpe' ? 'SINPE Móvil' : 'Efectivo'),
+                if (d['entrega'] == 'domicilio' && d['direccion'] != null)
+                  Text('${d['direccion']}'),
+                const Divider(),
+                Etiqueta(
+                    'Descuento: ${formatoColones(entero(d['descuento']))}'),
+                const SizedBox(height: 8),
+                Text('Total: ${formatoColones(entero(d['total']))}',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 18))
+              ]),
+              const SizedBox(height: 18),
+              OutlinedButton.icon(
+                  icon: const Icon(Icons.chat_outlined),
+                  label: const Etiqueta('Contactar a la tienda por WhatsApp'),
+                  onPressed: () => ejecutar(c, () async {
+                        final numero = const String.fromEnvironment(
+                                'WHATSAPP_COMERCIO',
+                                defaultValue: '50689852121')
+                            .replaceAll(RegExp(r'[^0-9]'), '');
+                        if (!await launchUrl(
+                            Uri.https('wa.me', '/$numero', {
+                              'text':
+                                  'Consulta sobre mi pedido de Perfumes Salazar: ${ref.id}.'
+                            }),
+                            mode: LaunchMode.externalApplication))
+                          throw StateError('No se pudo abrir WhatsApp.');
+                      })),
+              if (d['estado'] == 'pendiente')
+                TextButton(
+                    onPressed: () => ejecutar(c, () async {
+                          if (await confirmarAccion(c,
+                              '¿Cancelar este pedido y devolver las unidades al inventario?'))
+                            await llamar(
+                                'cancelarPedido', {'pedidoId': ref.id});
+                        }),
+                    child: const Etiqueta('Cancelar pedido'))
+            ]);
+          }));
+}
+
 class Pedidos extends StatelessWidget {
-  const Pedidos({super.key, this.admin = false});
+  const Pedidos({super.key, this.admin = false, this.pedidoId, this.filtroAdmin});
+  final String? pedidoId, filtroAdmin;
   final bool admin;
   @override
   Widget build(BuildContext context) {
@@ -452,7 +668,16 @@ class Pedidos extends StatelessWidget {
         admin ? todos : todos.where('user_ref', isEqualTo: perfil), (
       lista,
     ) {
-      lista = [...lista]..sort((a, b) {
+      lista = lista.where((p){
+        if (pedidoId!=null) return p.id==pedidoId;
+        final estado=p.data()['estado'];
+        return switch(filtroAdmin){
+          'Pendientes'=>estado=='pendiente',
+          'Confirmados'=>estado=='confirmado' || estado=='en_preparacion',
+          'Historial'=>estado=='entregado' || estado=='cancelado',
+          _=>true,
+        };
+      }).toList()..sort((a, b) {
           final pa = a.data()['estado'] == 'pendiente',
               pb = b.data()['estado'] == 'pendiente';
           if (admin && pa != pb) return pa ? -1 : 1;
@@ -472,6 +697,7 @@ class Pedidos extends StatelessWidget {
           for (final p in lista)
             Card(
               child: ExpansionTile(
+                initiallyExpanded: pedidoId!=null,
                 title: Etiqueta(
                   'Pedido ${p.id.substring(0, p.id.length.clamp(0, 8))}',
                 ),
@@ -479,21 +705,22 @@ class Pedidos extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     EstadoPedido(estado: '${p.data()['estado']}'),
-                    Text(fechaPedido(p.data()['created_time'])),
+                    Etiqueta(fechaPedido(p.data()['created_time'])),
                     Text('Total: ${formatoColones(entero(p.data()['total']))}'),
                     if (admin)
                       Text(
-                        'Cliente: ${p.data()['cliente_nombre'] ?? (p.data()['user_ref'] as DocumentReference?)?.id ?? '—'}',
+                        '${traducir(context, 'Cliente')}: ${p.data()['cliente_nombre'] ?? (p.data()['user_ref'] as DocumentReference?)?.id ?? '—'}',
                       ),
                   ],
                 ),
                 children: [
                   if (p.data()['entrega'] != null)
                     Text(
-                      'Entrega: ${p.data()['entrega']} · Pago: ${p.data()['pago'] == 'sinpe' ? 'SINPE Móvil' : p.data()['pago']}',
+                      '${traducir(context, 'Entrega')}: ${traducir(context, p.data()['entrega'] == 'domicilio' ? 'Envío a domicilio' : 'Retiro en tienda')} · ${traducir(context, 'Pago')}: ${traducir(context, p.data()['pago'] == 'sinpe' ? 'SINPE Móvil' : 'Efectivo')}',
                     ),
                   if ((p.data()['direccion'] ?? '') != '')
-                    Text('Dirección: ${p.data()['direccion']}'),
+                    Text(
+                        '${traducir(context, 'Dirección')}: ${p.data()['direccion']}'),
                   for (final estado in [
                     'pendiente',
                     'confirmado',
@@ -503,7 +730,7 @@ class Pedidos extends StatelessWidget {
                   ])
                     if (p.data()['seguimiento']?[estado] is Timestamp)
                       Text(
-                        '${estado.replaceAll('_', ' ')} · ${fechaPedido(p.data()['seguimiento'][estado])}',
+                        '${traducir(context, estado.replaceAll('_', ' '))} · ${fechaPedido(p.data()['seguimiento'][estado])}',
                       ),
                   for (final item in p.data()['items'] ?? [])
                     ListTile(
@@ -602,14 +829,42 @@ class Perfil extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              Etiqueta(
-                data['display_name'] ?? cliente?.displayName ?? 'Mi perfil',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              Text(cliente?.email ?? ''),
-              Text(data['phone_number'] ?? ''),
-              Text(data['direccion'] ?? ''),
+              panel([
+                Row(children: [
+                  CircleAvatar(
+                      backgroundColor: tinta,
+                      foregroundColor: oro,
+                      radius: 27,
+                      child: Text(
+                          (data['display_name'] ?? cliente?.displayName ?? 'PS')
+                              .toString()
+                              .trim()
+                              .split(RegExp(r'\s+'))
+                              .where((v) => v.isNotEmpty)
+                              .take(2)
+                              .map((v) => v.characters.first.toUpperCase())
+                              .join())),
+                  const SizedBox(width: 14),
+                  Expanded(
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                        Text(
+                            '${data['display_name'] ?? cliente?.displayName ?? ''}',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 16)),
+                        Text(
+                            [cliente?.email, data['phone_number']]
+                                .whereType<String>()
+                                .where((s) => s.isNotEmpty)
+                                .join(' · '),
+                            style: const TextStyle(color: suave))
+                      ]))
+                ])
+              ]),
+              const SizedBox(height: 16),
               ListTile(
+                leading: const Icon(Icons.edit_outlined),
                 title: const Etiqueta('Editar información personal'),
                 onTap: () => ejecutar(context, () async {
                   final nuevo = await formulario(
@@ -629,9 +884,27 @@ class Perfil extends StatelessWidget {
                 }),
               ),
               ListTile(
+                leading: const Icon(Icons.receipt_long_outlined),
                 title: const Etiqueta('Mis pedidos'),
                 onTap: () => context.push('/misPedidos'),
               ),
+              ListTile(
+                  leading: const Icon(Icons.favorite_outline),
+                  title: const Etiqueta('Favoritos'),
+                  onTap: () => context.go('/favoritos')),
+              ListTile(
+                  leading: const Icon(Icons.location_on_outlined),
+                  title: const Etiqueta('Dirección de entrega'),
+                  subtitle: Text('${data['direccion'] ?? ''}'),
+                  onTap: () => ejecutar(context, () async {
+                        final valor = await formulario(
+                            context,
+                            'Dirección de entrega',
+                            {'direccion': 'Dirección de entrega'},
+                            data);
+                        if (valor != null)
+                          await perfil.set(valor, SetOptions(merge: true));
+                      })),
               ListTile(
                 leading: const Icon(Icons.translate),
                 title: const Etiqueta('Idioma de la aplicación'),
@@ -650,6 +923,7 @@ class Perfil extends StatelessWidget {
                   onTap: () => context.push('/panelDeAdministraciN'),
                 ),
               ListTile(
+                leading: const Icon(Icons.logout),
                 title: const Etiqueta('Cerrar sesión'),
                 onTap: () => ejecutar(context, () async {
                   await FirebaseAuth.instance.signOut();
