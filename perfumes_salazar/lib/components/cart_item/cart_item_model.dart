@@ -10,6 +10,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class CartItemModel extends FlutterFlowModel<CartItemWidget> {
+  ///  Local state fields for this component.
+
+  int cantidad = 1;
+
   @override
   void initState(BuildContext context) {}
 

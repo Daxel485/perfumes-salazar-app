@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/functions/catalogo.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -150,6 +151,8 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                                   price: '125',
                                   qty: '1',
                                   size: '100 ml',
+                                  precioUnitario: 68000,
+                                  stock: 8,
                                 ),
                               ),
                               wrapWithModel(
@@ -164,6 +167,8 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                                   price: '155',
                                   qty: '1',
                                   size: '60 ml',
+                                  precioUnitario: 59000,
+                                  stock: 5,
                                 ),
                               ),
                               wrapWithModel(
@@ -178,6 +183,8 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                                   price: '65',
                                   qty: '2',
                                   size: '105 ml',
+                                  precioUnitario: 32000,
+                                  stock: 12,
                                 ),
                               ),
                               Padding(
@@ -301,7 +308,7 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                                     ),
                               ),
                               Text(
-                                '\$410.00',
+                                functions.formatoColones(_model.subtotal),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyLarge
                                     .override(
@@ -329,7 +336,7 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Text(
-                                'Envío',
+                                'Descuento (10%)',
                                 style: FlutterFlowTheme.of(context)
                                     .bodyLarge
                                     .override(
@@ -354,7 +361,9 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                                     ),
                               ),
                               Text(
-                                'GRATIS',
+                                functions.formatoColones(
+                                    functions.calcularDescuento(_model.subtotal,
+                                        _model.porcentajeDescuento)),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyLarge
                                     .override(
@@ -410,7 +419,9 @@ class _CarritoDeComprasWidgetState extends State<CarritoDeComprasWidget> {
                                     ),
                               ),
                               Text(
-                                '\$410.00',
+                                functions.formatoColones(_model.subtotal -
+                                    functions.calcularDescuento(_model.subtotal,
+                                        _model.porcentajeDescuento)),
                                 style: FlutterFlowTheme.of(context)
                                     .titleLarge
                                     .override(
