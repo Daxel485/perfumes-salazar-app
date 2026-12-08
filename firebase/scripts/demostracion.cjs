@@ -1,4 +1,5 @@
 const {db, Timestamp, cuenta, llamar, FieldValue} = require('./local.cjs');
+const catalogoMuestra = require('../catalogo-muestra.json');
 const pass = 'Demostracion-2026';
 
 const perfumes = [
@@ -29,6 +30,22 @@ async function iniciar() {
     tx.create(db.doc('users/cliente/favoritos/sauvage'),{producto_ref:db.doc('products/sauvage'),created_time:FieldValue.serverTimestamp()});
     tx.create(db.doc('users/cliente/carrito/chanel-5-100'),{presentacion_ref:db.doc('presentaciones/chanel-5-100'),cantidad:1});
     tx.create(inicio,{cargado:FieldValue.serverTimestamp()});
+  });
+  await db.runTransaction(async tx => {
+    const carga = db.doc('configuracion/catalogo_ampliado_20261207');
+    if ((await tx.get(carga)).exists) return;
+    const referencias = Object.keys(catalogoMuestra).map(ruta => db.doc(ruta));
+    const existentes = await tx.getAll(...referencias);
+    for (const doc of existentes) {
+      if (doc.exists) continue;
+      const datos = {...catalogoMuestra[doc.ref.path]};
+      if (doc.ref.parent.id === 'promociones') {
+        datos.inicio = Timestamp.fromDate(new Date(datos.inicio));
+        datos.fin = Timestamp.fromDate(new Date(datos.fin));
+      }
+      tx.create(doc.ref, datos);
+    }
+    tx.create(carga, {cargado: FieldValue.serverTimestamp()});
   });
   const pedido = await llamar('crearPedido',{solicitudId:'muestra-sauvage',items:[{presentacionId:'sauvage-100',cantidad:1}]},cliente);
   if (pedido.status!==200) throw Error(JSON.stringify(pedido));

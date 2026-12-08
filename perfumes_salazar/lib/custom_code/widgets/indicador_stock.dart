@@ -17,19 +17,22 @@ class _IndicadorStockState extends State<IndicadorStock> {
   @override
   Widget build(BuildContext context) {
     final disponible = widget.stock > 0;
-    final colores = Theme.of(context).colorScheme;
-    return SizedBox(
-      width: widget.width,
-      height: widget.height,
-      child: Center(
-        child: Chip(
-          avatar: Icon(disponible ? Icons.check_circle_outline : Icons.block),
-          label:
-              Etiqueta(disponible ? 'Disponibles: ${widget.stock}' : 'Agotado'),
-          backgroundColor:
-              disponible ? colores.secondaryContainer : colores.errorContainer,
-        ),
-      ),
-    );
+    return Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+                color: disponible
+                    ? const Color(0xffe4f0e7)
+                    : const Color(0xfff8e8e4),
+                borderRadius: BorderRadius.circular(20)),
+            child: Etiqueta(
+                disponible ? 'Disponibles: ${widget.stock}' : 'Agotado',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: disponible
+                        ? const Color(0xff326b53)
+                        : const Color(0xff993f30)))));
   }
 }

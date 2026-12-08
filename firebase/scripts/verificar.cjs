@@ -23,6 +23,12 @@ async function verificar(){
     const pass=randomUUID();
     const cliente=await cuenta(usuario,'Prueba','cliente',pass);
     const admin=await cuenta(gerente,'Prueba admin','admin',pass);
+    const direccion = 'Barrio Central, casa 12';
+    const rutaDireccion = perfil.path + '?updateMask.fieldPaths=direccion';
+    assert.equal(await firestore('PATCH', rutaDireccion, cliente, {
+      direccion: {stringValue: direccion},
+    }), 200, 'El cliente puede guardar su dirección de entrega');
+    assert.equal((await perfil.get()).get('direccion'), direccion);
     const promo=prefijo.toUpperCase();
     await Promise.all([producto.set({nombre:'Producto de prueba',activo:true,precio:1000,stock:3}),variante.set({producto_id:prefijo,ml:100,precio:1000,stock:3,activa:true}),
       db.doc('promociones/'+promo).set({activa:true,porcentaje:10,inicio:new Date(Date.now()-60000),fin:new Date(Date.now()+86400000)})]);
