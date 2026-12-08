@@ -1,0 +1,292 @@
+{
+  "products/demo-ck-one": {
+    "nombre": "CK One",
+    "marca": "Calvin Klein",
+    "categoria": "Unisex",
+    "aroma": "Cítrico fresco",
+    "notas": "Bergamota, té verde y almizcle",
+    "descripcion": "Una fragancia ligera con un inicio cítrico y un fondo suave. Precio y existencias de muestra. Fotografía: Bruce The Deus (CC BY-SA 3.0) · Wikimedia Commons.",
+    "activo": true,
+    "precio": 25500,
+    "stock": 9,
+    "imagen": "https://raw.githubusercontent.com/Daxel485/perfumes-salazar-app/main/docs/catalogo/fotos/ck-one.jpg",
+    "imagenes": [],
+    "creditos_imagen": [
+      {
+        "archivo": "CK One confezione.jpg",
+        "autor": "Bruce The Deus",
+        "licencia": "CC BY-SA 3.0",
+        "enlace_licencia": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fuente": "https://commons.wikimedia.org/wiki/File:CK_One_confezione.jpg"
+      }
+    ],
+    "es_muestra": true
+  },
+  "presentaciones/demo-ck-one-50": {
+    "producto_id": "demo-ck-one",
+    "ml": 50,
+    "precio": 25500,
+    "stock": 4,
+    "activa": true
+  },
+  "presentaciones/demo-ck-one-100": {
+    "producto_id": "demo-ck-one",
+    "ml": 100,
+    "precio": 38500,
+    "stock": 5,
+    "activa": true
+  },
+  "products/demo-4711-original": {
+    "nombre": "Original Eau de Cologne",
+    "marca": "4711",
+    "categoria": "Colonias",
+    "aroma": "Cítrico aromático",
+    "notas": "Limón, bergamota y lavanda",
+    "descripcion": "Colonia de carácter fresco y herbal. Precio y existencias de muestra. Fotografía: Riggwelter (CC BY-SA 3.0) · Wikimedia Commons.",
+    "activo": true,
+    "precio": 16500,
+    "stock": 8,
+    "imagen": "https://raw.githubusercontent.com/Daxel485/perfumes-salazar-app/main/docs/catalogo/fotos/4711.jpg",
+    "imagenes": [],
+    "creditos_imagen": [
+      {
+        "archivo": "4711.JPG",
+        "autor": "Riggwelter",
+        "licencia": "CC BY-SA 3.0",
+        "enlace_licencia": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fuente": "https://commons.wikimedia.org/wiki/File:4711.JPG"
+      }
+    ],
+    "es_muestra": true
+  },
+  "presentaciones/demo-4711-original-50": {
+    "producto_id": "demo-4711-original",
+    "ml": 50,
+    "precio": 16500,
+    "stock": 5,
+    "activa": true
+  },
+  "presentaciones/demo-4711-original-100": {
+    "producto_id": "demo-4711-original",
+    "ml": 100,
+    "precio": 24500,
+    "stock": 3,
+    "activa": true
+  },
+  "products/demo-shalimar": {
+    "nombre": "Shalimar",
+    "marca": "Guerlain",
+    "categoria": "Mujer",
+    "aroma": "Ambarado",
+    "notas": "Bergamota, iris y vainilla",
+    "descripcion": "La frescura de la bergamota da paso a un fondo cálido y envolvente. Precio y existencias de muestra. Fotografía: Gonna Fly Now (CC BY-SA 2.0) · Wikimedia Commons.",
+    "activo": true,
+    "precio": 58500,
+    "stock": 5,
+    "imagen": "https://raw.githubusercontent.com/Daxel485/perfumes-salazar-app/main/docs/catalogo/fotos/shalimar.jpg",
+    "imagenes": [],
+    "creditos_imagen": [
+      {
+        "archivo": "Perfume Shalimar.jpg",
+        "autor": "Gonna Fly Now",
+        "licencia": "CC BY-SA 2.0",
+        "enlace_licencia": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Perfume_Shalimar.jpg"
+      }
+    ],
+    "es_muestra": true
+  },
+  "presentaciones/demo-shalimar-50": {
+    "producto_id": "demo-shalimar",
+    "ml": 50,
+    "precio": 58500,
+    "stock": 3,
+    "activa": true
+  },
+  "presentaciones/demo-shalimar-90": {
+    "producto_id": "demo-shalimar",
+    "ml": 90,
+    "precio": 81500,
+    "stock": 2,
+    "activa": true
+  },
+  "products/demo-cool-water": {
+    "nombre": "Cool Water",
+    "marca": "Davidoff",
+    "categoria": "Hombre",
+    "aroma": "Aromático acuático",
+    "notas": "Menta, lavanda y almizcle",
+    "descripcion": "Un acorde acuático con un toque verde para quienes buscan frescura. Precio y existencias de muestra. Fotografía: Bruce The Deus (CC BY-SA 3.0) · Wikimedia Commons.",
+    "activo": true,
+    "precio": 23500,
+    "stock": 9,
+    "imagen": "https://raw.githubusercontent.com/Daxel485/perfumes-salazar-app/main/docs/catalogo/fotos/cool-water.jpg",
+    "imagenes": [],
+    "creditos_imagen": [
+      {
+        "archivo": "Davidoff Cool Water.jpg",
+        "autor": "Bruce The Deus",
+        "licencia": "CC BY-SA 3.0",
+        "enlace_licencia": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Davidoff_Cool_Water.jpg"
+      }
+    ],
+    "es_muestra": true
+  },
+  "presentaciones/demo-cool-water-75": {
+    "producto_id": "demo-cool-water",
+    "ml": 75,
+    "precio": 23500,
+    "stock": 6,
+    "activa": true
+  },
+  "presentaciones/demo-cool-water-125": {
+    "producto_id": "demo-cool-water",
+    "ml": 125,
+    "precio": 34500,
+    "stock": 3,
+    "activa": true
+  },
+  "products/demo-coco-mademoiselle": {
+    "nombre": "Coco Mademoiselle",
+    "marca": "Chanel",
+    "categoria": "Mujer",
+    "aroma": "Floral ambarado",
+    "notas": "Naranja, rosa y pachulí",
+    "descripcion": "La naranja abre paso a un corazón floral sobre una base de pachulí. Precio y existencias de muestra. Fotografía: Brownchl (CC BY 3.0) · Wikimedia Commons.",
+    "activo": true,
+    "precio": 67500,
+    "stock": 5,
+    "imagen": "https://raw.githubusercontent.com/Daxel485/perfumes-salazar-app/main/docs/catalogo/fotos/coco-mademoiselle.jpg",
+    "imagenes": [],
+    "creditos_imagen": [
+      {
+        "archivo": "Coco mademoiselle.jpg",
+        "autor": "Brownchl",
+        "licencia": "CC BY 3.0",
+        "enlace_licencia": "https://creativecommons.org/licenses/by/3.0",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Coco_mademoiselle.jpg"
+      }
+    ],
+    "es_muestra": true
+  },
+  "presentaciones/demo-coco-mademoiselle-50": {
+    "producto_id": "demo-coco-mademoiselle",
+    "ml": 50,
+    "precio": 67500,
+    "stock": 3,
+    "activa": true
+  },
+  "presentaciones/demo-coco-mademoiselle-100": {
+    "producto_id": "demo-coco-mademoiselle",
+    "ml": 100,
+    "precio": 92500,
+    "stock": 2,
+    "activa": true
+  },
+  "products/demo-acqua-di-gio": {
+    "nombre": "Acqua di Giò pour Homme",
+    "marca": "Giorgio Armani",
+    "categoria": "Hombre",
+    "aroma": "Acuático cítrico",
+    "notas": "Bergamota, notas marinas y cedro",
+    "descripcion": "Una composición de cítricos y acordes marinos sobre un fondo amaderado. Precio y existencias de muestra. Fotografía: Zuska edit Bruce The Deus (CC BY-SA 3.0) · Wikimedia Commons.",
+    "activo": true,
+    "precio": 41500,
+    "stock": 7,
+    "imagen": "https://raw.githubusercontent.com/Daxel485/perfumes-salazar-app/main/docs/catalogo/fotos/acqua-di-gio.jpg",
+    "imagenes": [],
+    "creditos_imagen": [
+      {
+        "archivo": "Acqua di giò Bottles.jpg",
+        "autor": "Zuska edit Bruce The Deus",
+        "licencia": "CC BY-SA 3.0",
+        "enlace_licencia": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Acqua_di_gi%C3%B2_Bottles.jpg"
+      }
+    ],
+    "es_muestra": true
+  },
+  "presentaciones/demo-acqua-di-gio-50": {
+    "producto_id": "demo-acqua-di-gio",
+    "ml": 50,
+    "precio": 41500,
+    "stock": 4,
+    "activa": true
+  },
+  "presentaciones/demo-acqua-di-gio-100": {
+    "producto_id": "demo-acqua-di-gio",
+    "ml": 100,
+    "precio": 63500,
+    "stock": 3,
+    "activa": true
+  },
+  "categorias/unisex": {
+    "nombre": "Unisex",
+    "activa": true
+  },
+  "categorias/colonias": {
+    "nombre": "Colonias",
+    "activa": true
+  },
+  "marcas/calvin-klein": {
+    "nombre": "Calvin Klein",
+    "activa": true
+  },
+  "marcas/4711": {
+    "nombre": "4711",
+    "activa": true
+  },
+  "marcas/guerlain": {
+    "nombre": "Guerlain",
+    "activa": true
+  },
+  "marcas/davidoff": {
+    "nombre": "Davidoff",
+    "activa": true
+  },
+  "marcas/giorgio-armani": {
+    "nombre": "Giorgio Armani",
+    "activa": true
+  },
+  "promociones/FRESCO10": {
+    "codigo": "FRESCO10",
+    "nombre": "Selección fresca",
+    "descripcion": "Selección fresca de muestra · Usa FRESCO10",
+    "porcentaje": 10,
+    "inicio": "2026-12-07T06:00:00Z",
+    "fin": "2027-01-08T06:00:00Z",
+    "producto_ids": [
+      "demo-ck-one",
+      "demo-4711-original",
+      "demo-cool-water"
+    ],
+    "activa": true
+  },
+  "promociones/DUO15": {
+    "codigo": "DUO15",
+    "nombre": "Dos clásicos de perfumería",
+    "descripcion": "Dos clásicos de perfumería de muestra · Usa DUO15",
+    "porcentaje": 15,
+    "inicio": "2026-12-07T06:00:00Z",
+    "fin": "2027-01-08T06:00:00Z",
+    "producto_ids": [
+      "demo-coco-mademoiselle",
+      "demo-shalimar"
+    ],
+    "activa": true
+  },
+  "promociones/MARINO12": {
+    "codigo": "MARINO12",
+    "nombre": "Selección acuática",
+    "descripcion": "Selección acuática de muestra · Usa MARINO12",
+    "porcentaje": 12,
+    "inicio": "2026-12-07T06:00:00Z",
+    "fin": "2027-01-08T06:00:00Z",
+    "producto_ids": [
+      "demo-cool-water",
+      "demo-acqua-di-gio"
+    ],
+    "activa": true
+  }
+}
