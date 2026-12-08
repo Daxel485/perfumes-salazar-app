@@ -6,6 +6,8 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/widgets/indicador_stock.dart' as custom_widgets;
+import '/custom_code/widgets/notas_olfativas.dart' as custom_widgets;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:cached_network_image/cached_network_image.dart';
@@ -361,45 +363,12 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                     lineHeight: 1.3,
                                   ),
                             ),
-                            Wrap(
-                              spacing: 8.0,
-                              runSpacing: 8.0,
-                              alignment: WrapAlignment.start,
-                              crossAxisAlignment: WrapCrossAlignment.start,
-                              direction: Axis.horizontal,
-                              runAlignment: WrapAlignment.start,
-                              verticalDirection: VerticalDirection.down,
-                              clipBehavior: Clip.none,
-                              children: [
-                                Text(
-                                  detalleDeProductoProductsRecord.notas,
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        font: GoogleFonts.josefinSans(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary80,
-                                        fontSize: 14.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
-                                        lineHeight: 1.5,
-                                      ),
-                                ),
-                              ],
+                            Container(
+                              width: double.infinity,
+                              child: custom_widgets.NotasOlfativas(
+                                width: double.infinity,
+                                notas: detalleDeProductoProductsRecord.notas,
+                              ),
                             ),
                           ].divide(SizedBox(height: 16.0)),
                         ),
@@ -516,6 +485,9 @@ class _DetalleDeProductoWidgetState extends State<DetalleDeProductoWidget> {
                                       ),
                                 ),
                               ],
+                            ),
+                            custom_widgets.IndicadorStock(
+                              stock: detalleDeProductoProductsRecord.stock,
                             ),
                             Row(
                               mainAxisSize: MainAxisSize.max,

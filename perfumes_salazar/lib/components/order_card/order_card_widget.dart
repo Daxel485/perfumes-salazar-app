@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/widgets/estado_pedido.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -135,38 +136,8 @@ class _OrderCardWidgetState extends State<OrderCardWidget> {
                       ),
                     ].divide(SizedBox(height: 4.0)),
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: valueOrDefault<Color>(
-                        widget!.statusColor,
-                        FlutterFlowTheme.of(context).secondary,
-                      ),
-                      shape: BoxShape.rectangle,
-                    ),
-                    child: Text(
-                      valueOrDefault<String>(
-                        widget!.status,
-                        'Enviado',
-                      ),
-                      style: FlutterFlowTheme.of(context).labelSmall.override(
-                            font: GoogleFonts.josefinSans(
-                              fontWeight: FontWeight.bold,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .labelSmall
-                                  .fontStyle,
-                            ),
-                            color: valueOrDefault<Color>(
-                              widget!.statusColor,
-                              FlutterFlowTheme.of(context).secondary,
-                            ),
-                            letterSpacing: 0.0,
-                            fontWeight: FontWeight.bold,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .labelSmall
-                                .fontStyle,
-                            lineHeight: 1.2,
-                          ),
-                    ),
+                  custom_widgets.EstadoPedido(
+                    estado: widget!.status,
                   ),
                 ],
               ),
