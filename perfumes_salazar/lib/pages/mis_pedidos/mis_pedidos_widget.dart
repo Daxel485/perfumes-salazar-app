@@ -455,7 +455,7 @@ class _MisPedidosWidgetState extends State<MisPedidosWidget> {
                                 child: OrderCardWidget(
                                   date: '15 de Octubre, 2023',
                                   id: 'Id',
-                                  status: 'Enviado',
+                                  status: 'confirmado',
                                   statusColor:
                                       FlutterFlowTheme.of(context).secondary,
                                   total: '₡85,500',
@@ -467,7 +467,7 @@ class _MisPedidosWidgetState extends State<MisPedidosWidget> {
                                 child: OrderCardWidget(
                                   date: '02 de Octubre, 2023',
                                   id: 'Id',
-                                  status: 'Entregado',
+                                  status: 'entregado',
                                   statusColor:
                                       FlutterFlowTheme.of(context).success,
                                   total: '₡120,000',
@@ -479,7 +479,7 @@ class _MisPedidosWidgetState extends State<MisPedidosWidget> {
                                 child: OrderCardWidget(
                                   date: '20 de Septiembre, 2023',
                                   id: 'Id',
-                                  status: 'Entregado',
+                                  status: 'entregado',
                                   statusColor:
                                       FlutterFlowTheme.of(context).success,
                                   total: '₡45,000',
@@ -491,7 +491,7 @@ class _MisPedidosWidgetState extends State<MisPedidosWidget> {
                                 child: OrderCardWidget(
                                   date: '05 de Septiembre, 2023',
                                   id: 'Id',
-                                  status: 'Cancelado',
+                                  status: 'cancelado',
                                   statusColor:
                                       FlutterFlowTheme.of(context).error,
                                   total: '₡32,000',
