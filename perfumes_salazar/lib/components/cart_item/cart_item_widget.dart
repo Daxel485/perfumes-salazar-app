@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/functions/catalogo.dart' as functions;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,6 +21,8 @@ class CartItemWidget extends StatefulWidget {
     String? price,
     String? qty,
     String? size,
+    int? precioUnitario,
+    int? stock,
   })  : this.brand = brand ?? 'DIOR',
         this.imageDesc = imageDesc ??
             'https://dimg.dreamflow.cloud/v1/image/botella%20de%20perfume%20azul%20oscuro%20elegante',
@@ -27,7 +30,9 @@ class CartItemWidget extends StatefulWidget {
         this.outOfStock = outOfStock ?? 'Out Of Stock',
         this.price = price ?? '125',
         this.qty = qty ?? '1',
-        this.size = size ?? '100 ml';
+        this.size = size ?? '100 ml',
+        this.precioUnitario = precioUnitario ?? 0,
+        this.stock = stock ?? 0;
 
   final String brand;
   final String imageDesc;
@@ -36,6 +41,8 @@ class CartItemWidget extends StatefulWidget {
   final String price;
   final String qty;
   final String size;
+  final int precioUnitario;
+  final int stock;
 
   @override
   State<CartItemWidget> createState() => _CartItemWidgetState();
@@ -193,10 +200,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                         Flexible(
                           flex: 1,
                           child: Text(
-                            valueOrDefault<String>(
-                              '\$${widget!.price}',
-                              '\$125',
-                            ),
+                            functions.formatoColones(functions.calcularSubtotal(
+                                widget!.precioUnitario, _model.cantidad)),
                             maxLines: 1,
                             style: FlutterFlowTheme.of(context)
                                 .titleMedium
@@ -243,15 +248,15 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                                           .primaryText,
                                       size: 18.0,
                                     ),
-                                    onPressed: () {
-                                      print('IconButton pressed ...');
+                                    onPressed: () async {
+                                      if (_model.cantidad > 1) {
+                                        _model.cantidad = _model.cantidad + -1;
+                                        safeSetState(() {});
+                                      }
                                     },
                                   ),
                                   Text(
-                                    valueOrDefault<String>(
-                                      '${widget!.qty}',
-                                      '1',
-                                    ),
+                                    _model.cantidad.toString(),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -281,8 +286,14 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                                           .primaryText,
                                       size: 18.0,
                                     ),
-                                    onPressed: () {
-                                      print('IconButton pressed ...');
+                                    onPressed: () async {
+                                      _model.cantidad = _model.cantidad + 1;
+                                      safeSetState(() {});
+                                      if (!functions.cantidadDisponible(
+                                          _model.cantidad, widget!.stock)) {
+                                        _model.cantidad = widget!.stock;
+                                        safeSetState(() {});
+                                      }
                                     },
                                   ),
                                 ].divide(SizedBox(width: 8.0)),
